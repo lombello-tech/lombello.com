@@ -82,7 +82,7 @@ a, button, .line { pointer-events: auto; }
 
 /* Without scripts or WebGL: a still of the same model. */
 html:not(.js) #scene, .no-scene #scene, html:not(.js) #light { display: none; }
-.no-scene body, .no-scene main p { transition: none; }
+.no-scene body, .no-scene main p, .no-scene footer small { transition: none; }
 html:not(.js) body::before, .no-scene body::before {
   content: "";
   position: fixed;
@@ -119,6 +119,8 @@ header > svg { width: clamp(8.25rem, 42vw, 15rem); height: auto; }
   text-decoration-thickness: 2px;
   text-underline-offset: 0.3em;
 }
+footer small { flex-basis: 100%; color: var(--muted); font-size: 0.8125rem; line-height: 1.4; transition: var(--text-shift); }
+.id { display: inline-block; white-space: nowrap; }
 .tools a:hover, footer a:hover { text-decoration-thickness: 4px; }
 .tools a:active, footer a:active { color: var(--muted); }
 
@@ -144,7 +146,7 @@ main {
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-end;
-  padding: 46svh var(--edge) var(--s1);
+  padding: 45svh var(--edge) var(--s1);
 }
 h1 {
   font-size: var(--text-hero);
@@ -194,7 +196,7 @@ main p { margin-top: var(--s2); color: var(--muted); font-size: var(--text-lg); 
 .slab:active svg { transform: translateX(0.125rem); }
 
 @media (min-width: 48rem) and (min-aspect-ratio: 21/20) {
-  :root { --text-hero: clamp(2rem, min(5vw, 9.5svh), 8rem); }
+  :root { --text-hero: clamp(2rem, min(5vw, 9.5svh), 8rem); --foot: clamp(2rem, 5svh, 3.5rem); }
   html:not(.js) body::before, .no-scene body::before {
     inset: auto 0 0 auto;
     height: min(100svh, 62.5vw);
@@ -206,9 +208,12 @@ main p { margin-top: var(--s2); color: var(--muted); font-size: var(--text-lg); 
   }
   body { grid-template: auto 1fr / 1fr auto; }
   header { grid-column: 1 / -1; padding-top: var(--s3); }
-  main { padding: var(--s3) 0 clamp(1.5rem, 5svh, 3.5rem) var(--edge); }
+  main { padding: var(--s3) 0 var(--foot) var(--edge); }
   .slab { width: auto; min-width: clamp(23rem, 25vw, 36rem); }
-  footer { align-self: end; padding: 0 var(--edge) clamp(1.5rem, 5svh, 3.5rem) var(--s3); }
+  footer { align-self: end; padding: 0 var(--edge) var(--foot) var(--s3); }
+  /* One line in the strip below the links and the button. */
+  footer small { position: absolute; right: var(--edge); bottom: calc((var(--foot) - 1.4em) / 2); white-space: nowrap; }
+  .id { margin-left: var(--s1); }
 }
 
 @media (max-height: 27rem) and (min-width: 48rem) {
@@ -223,5 +228,5 @@ main p { margin-top: var(--s2); color: var(--muted); font-size: var(--text-lg); 
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body, main p, .line, .slab svg, #light svg { transition: none; }
+  body, main p, footer small, .line, .slab svg, #light svg { transition: none; }
 }
