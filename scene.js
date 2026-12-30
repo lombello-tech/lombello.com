@@ -375,7 +375,7 @@ void main(){vec3 c=texture(uA,u).rgb+texture(uGlow,u).rgb*uBloom;
   const camera = (jx, jy) => {
     const [w, h] = size, wide = side.matches, a = w / h, low = side.matches && short;
     // Where the model stands on screen, and how tall 52 units are, as a share of the height.
-    const cx = wide ? 0.36 + clamp((a - 1.6) * 0.1, 0, 0.04) : 0, cy = low ? 0.16 : wide ? 0.04 : 0.36;
+    const cx = wide ? 0.36 + clamp((a - 1.6) * 0.1, 0, 0.04) : 0, cy = low ? 0.16 : wide ? 0.04 : 0.42;
     const tall = (wide ? (low ? 0.54 : 0.66) * Math.min(1, (a / 1.6) ** 1.4) : Math.min(0.4, a * 0.62)) * cam.zoom;
     const fov = 24 * Math.PI / 180, f = 1 / Math.tan(fov / 2), dist = (52 / tall) * f / 2;
     const yaw = 0.46 + tilt[0] * 0.13, pitch = 0.26 + tilt[1] * 0.07;

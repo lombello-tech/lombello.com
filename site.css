@@ -15,6 +15,8 @@
   --text: var(--ink);
   --muted: #4a5a52;
   --slab-ui: #c47e00;
+  --day: block;
+  --night: none;
   --still: url("assets/still-day.webp");
   --still-tall: url("assets/still-day-tall.webp");
 
@@ -38,6 +40,8 @@
     --text: var(--paper);
     --muted: #b4c1b9;
     --slab-ui: var(--ochre);
+    --day: none;
+    --night: block;
     --text-shift: color 120ms linear 830ms;
     --still: url("assets/still-night.webp");
     --still-tall: url("assets/still-night-tall.webp");
@@ -49,6 +53,8 @@
   --text: var(--paper);
   --muted: #b4c1b9;
   --slab-ui: var(--ochre);
+  --day: none;
+  --night: block;
   --text-shift: color 120ms linear 830ms;
   --still: url("assets/still-night.webp");
   --still-tall: url("assets/still-night-tall.webp");
@@ -87,7 +93,7 @@ html:not(.js) body::before, .no-scene body::before {
   content: "";
   position: fixed;
   z-index: -1;
-  top: 0;
+  top: -3svh; /* scene.js stands the model this much higher than the still has it. */
   left: 50%;
   height: 100vh;
   height: 100svh;
@@ -120,6 +126,10 @@ header > svg { width: clamp(8.25rem, 42vw, 15rem); height: auto; }
   text-underline-offset: 0.3em;
 }
 footer small { flex-basis: 100%; color: var(--muted); font-size: 0.8125rem; line-height: 1.4; transition: var(--text-shift); }
+/* The hidden one is never downloaded. */
+.badge .day { display: var(--day); }
+.badge .night { display: var(--night); }
+.badge + small { margin-top: var(--s1); }
 .id { display: inline-block; white-space: nowrap; }
 .tools a:hover, footer a:hover { text-decoration-thickness: 4px; }
 .tools a:active, footer a:active { color: var(--muted); }
@@ -146,7 +156,8 @@ main {
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-end;
-  padding: 45svh var(--edge) var(--s1);
+  /* 3.25rem is the row the badge takes in the footer. */
+  padding: calc(45svh - 3.25rem) var(--edge) var(--s1);
 }
 h1 {
   font-size: var(--text-hero);
@@ -212,6 +223,7 @@ main p { margin-top: var(--s2); color: var(--muted); font-size: var(--text-lg); 
   .slab { width: auto; min-width: clamp(23rem, 25vw, 36rem); }
   footer { align-self: end; padding: 0 var(--edge) var(--foot) var(--s3); }
   /* One line in the strip below the links and the button. */
+  .badge + small { margin: 0; }
   footer small { position: absolute; right: var(--edge); bottom: calc((var(--foot) - 1.4em) / 2); white-space: nowrap; }
   .id { margin-left: var(--s1); }
 }
