@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LOMBELLO TECH: open source software and infrastructure</title>
-  <meta name="description" content="LOMBELLO TECH is the company of Caio Barbieri. It makes open source software and infrastructure.">
+  <meta name="description" content="LOMBELLO TECH is the company of Caio Barbieri. It makes apps, tools for Linux and macOS, and cloud infrastructure, most of it open source.">
   <link rel="canonical" href="https://lombello.com/en/">
   <link rel="alternate" hreflang="pt-BR" href="https://lombello.com/">
   <link rel="alternate" hreflang="en" href="https://lombello.com/en/">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="LOMBELLO TECH">
   <meta property="og:title" content="LOMBELLO TECH">
-  <meta property="og:description" content="LOMBELLO TECH is the company of Caio Barbieri. It makes open source software and infrastructure.">
+  <meta property="og:description" content="LOMBELLO TECH is the company of Caio Barbieri. It makes apps, tools for Linux and macOS, and cloud infrastructure, most of it open source.">
   <meta property="og:url" content="https://lombello.com/en/">
   <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://lombello.com/assets/social.jpg">
@@ -34,30 +34,78 @@
   <script src="../scene.js" defer></script>
 </head>
 <body>
-  <canvas id="scene" aria-hidden="true"></canvas>
   <header>
     <svg viewBox="0 0 463 64" role="img" aria-label="LOMBELLO TECH"><g transform="translate(-10 0)"><path fill="currentColor" d="M10 6h16v24h14v14H10z"/><path fill="var(--slab-ui)" d="M10 44h44v14H10z"/></g><g fill="currentColor" fill-rule="evenodd" transform="translate(62 13) scale(1.056)"><path transform="translate(0)" d="M0 0h8v28h14v8H0z"/><path transform="translate(26)" d="M15 0a15 15 0 0 1 15 15v6a15 15 0 0 1-30 0v-6a15 15 0 0 1 15-15zM15 8a7 7 0 0 0-7 7v6a7 7 0 0 0 14 0v-6a7 7 0 0 0-7-7z"/><path transform="translate(61)" d="M0 36V0h9l9 15 9-15h9v36h-8V14.5l-10 16-10-16V36z"/><path transform="translate(102)" d="M0 0h15.5a10 10 0 0 1 7 17.2a10.3 10.3 0 0 1-6.200 18.8H0zM8 7.500v7h6.500a3.500 3.500 0 0 0 0-7zM8 21.500v7h7.500a3.500 3.500 0 0 0 0-7z"/><path transform="translate(134)" d="M0 0h22v8H8v6h12v8H8v6h14v8H0z"/><path transform="translate(161)" d="M0 0h8v28h14v8H0z"/><path transform="translate(188)" d="M0 0h8v28h14v8H0z"/><path transform="translate(214)" d="M15 0a15 15 0 0 1 15 15v6a15 15 0 0 1-30 0v-6a15 15 0 0 1 15-15zM15 8a7 7 0 0 0-7 7v6a7 7 0 0 0 14 0v-6a7 7 0 0 0-7-7z"/><path transform="translate(262)" d="M0 0h26v8h-9v28H9V8H0z"/><path transform="translate(293)" d="M0 0h22v8H8v6h12v8H8v6h14v8H0z"/><path transform="translate(320)" d="M25 0H15A15 15 0 0 0 0 15v6a15 15 0 0 0 15 15h10v-8H15a7 7 0 0 1-7-7v-6a7 7 0 0 1 7-7h10z"/><path transform="translate(350)" d="M0 0h8v14h12V0h8v36h-8V22H8v14H0z"/></g></svg>
     <div class="tools">
+      <nav aria-label="On this page"><a href="#products">Products</a> <a href="#contact">Contact</a></nav>
       <a href="../" lang="pt-BR" hreflang="pt-BR">Português</a>
       <button id="light" type="button" aria-label="Switch between light and dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z"/></svg></button>
     </div>
   </header>
   <main>
-    <h1><span class="line" data-to="open">Open source</span> <span class="line" data-to="software">software</span> <span class="line" data-to="infrastructure">and infrastructure.</span></h1>
-    <p>The company of Caio Barbieri.</p>
-    <a class="slab" data-to="go" href="https://caio.lombello.com/en/portfolio">
-      <span class="go">See the projects</span> <span class="where">at caio.lombello.com</span>
-      <svg viewBox="0 0 48 32" aria-hidden="true"><path d="M0 16h44M30 2l14 14-14 14"/></svg>
-    </a>
+    <section class="hero">
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <h1><span class="line" data-to="open">Open source</span> <span class="line" data-to="software">software</span> <span class="line" data-to="infrastructure">and infrastructure.</span></h1>
+      <p>The company of Caio Barbieri.</p>
+      <a class="slab" data-to="go" href="#products">
+        <span class="go">See the products</span> <span class="where">SEFIROT, FalaTrace, Nulavio and others</span>
+        <svg viewBox="0 0 32 48" aria-hidden="true"><path d="M16 0v44M2 30l14 14 14-14"/></svg>
+      </a>
+    </section>
+    <section class="about">
+      <h2>What we do</h2>
+      <div>
+        <p><strong>Apps.</strong> Software for Linux and macOS and, now, a mobile app. Whenever possible, data stays on the device of the person using it.</p>
+        <p><strong>Cloud infrastructure.</strong> An AWS foundation in Terraform for small organizations, and a tool that reads the inventory of your accounts without changing anything.</p>
+        <p><strong>Open source.</strong> Most of what we make is on GitHub, under licenses that let you use, study and modify it.</p>
+      </div>
+    </section>
+    <section id="products" class="products">
+      <h2>Products</h2>
+      <ul>
+        <li>
+          <h3>SEFIROT</h3>
+          <p>A Christian prayer companion in Portuguese, English and Spanish.</p>
+          <p class="facts"><span>iPhone and Android</span> <span>In development</span></p>
+        </li>
+        <li>
+          <h3><a href="https://falatrace.com/en/">FalaTrace</a></h3>
+          <p>Records, transcribes and organizes meetings. The AI completes your notes, and every line it writes cites the moment of the recording it came from.</p>
+          <p class="facts"><span>Linux and macOS</span> <span>Open source</span></p>
+        </li>
+        <li>
+          <h3><a href="https://nulavio.net/en/">Nulavio</a></h3>
+          <p>A browser built from the Firefox source, with tracking protection from the first launch and no telemetry.</p>
+          <p class="facts"><span>Linux</span> <span>Open source, in alpha</span></p>
+        </li>
+        <li>
+          <h3><a href="https://caiolombello.github.io/bornage/">bornage</a></h3>
+          <p>A read-only inventory of AWS accounts from the command line. Every answer says what was read and what was left out.</p>
+          <p class="facts"><span>Terminal and AI agents</span> <span>Open source</span></p>
+        </li>
+        <li>
+          <h3><a href="https://caiolombello.github.io/quotalantern/">QuotaLantern</a></h3>
+          <p>Shows the usage, limits and costs of AI subscriptions in the system tray, and never turns a missing reading into zero.</p>
+          <p class="facts"><span>Linux</span> <span>Open source</span></p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/lombello-tech/lombello-foundation">lombello-foundation</a></h3>
+          <p>An AWS foundation in Terraform: accounts created by pull request, and paid services only when you ask for them.</p>
+          <p class="facts"><span>AWS</span> <span>Open source</span></p>
+        </li>
+      </ul>
+      <a class="more" href="https://caio.lombello.com/en/portfolio">See all projects</a>
+    </section>
   </main>
-  <footer>
-    <a href="mailto:caio@lombello.com">caio@lombello.com</a>
-    <a href="https://github.com/lombello-tech">GitHub</a>
-    <a class="badge" href="https://www.abuseipdb.com/user/298132" referrerpolicy="no-referrer">
-      <img class="day" src="https://www.abuseipdb.com/contributor/298132.svg" alt="IPs we reported on AbuseIPDB" width="160" height="40" loading="lazy" referrerpolicy="no-referrer">
-      <img class="night" src="https://www.abuseipdb.com/contributor/298132.svg?theme=dark" alt="IPs we reported on AbuseIPDB" width="160" height="40" loading="lazy" referrerpolicy="no-referrer">
-    </a>
-    <small><span lang="pt-BR">Lombello Consultoria em Tecnologia da Informação Ltda.</span> <span class="id">CNPJ 61.996.915/0001-93</span></small>
+  <footer id="contact">
+    <h2>Get in touch</h2>
+    <p>Write to us about the company, about one of the products, or if you need help with an app.</p>
+    <a class="mail" href="mailto:contact@lombello.com">contact@lombello.com</a>
+    <div class="legal">
+      <small><span lang="pt-BR">Lombello Consultoria em Tecnologia da Informação Ltda.</span> <span class="id">CNPJ 61.996.915/0001-93</span> <span class="address"><span lang="pt-BR">Rua Doutor Arlindo Luz, 540, Sala 01, Centro, Ourinhos, SP, 19900-011</span>, Brazil</span></small>
+      <a href="https://github.com/lombello-tech">GitHub</a>
+      <a href="https://www.abuseipdb.com/user/298132" referrerpolicy="no-referrer"><img src="https://www.abuseipdb.com/contributor/298132.svg" alt="IPs we reported on AbuseIPDB" width="160" height="40" loading="lazy" referrerpolicy="no-referrer"></a>
+    </div>
   </footer>
 </body>
 </html>
