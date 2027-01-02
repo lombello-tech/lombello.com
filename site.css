@@ -243,6 +243,7 @@ footer > p { max-width: 38rem; margin-top: var(--s2); font-size: var(--text-lg);
 .legal small { flex-basis: 100%; font-size: 0.875rem; line-height: 1.4; }
 .legal img { display: block; }
 .id { display: inline-block; white-space: nowrap; }
+.address { display: block; }
 
 @media (min-width: 48rem) {
   .about { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s3); }
