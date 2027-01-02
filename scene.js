@@ -101,7 +101,7 @@
     software: shape([bar(-15, 30.6, 33, 9, 14, -Math.PI / 4.6), bar(-15, 11.4, 33, 9, 14, Math.PI / 4.6)], [box(6, 34, 0, 8, 14)], { zoom: 0.98, mid: [1, 21, 0] }),
     infrastructure: shape(viaduct(), [box(-50, 50, 33, 38, 20)], { zoom: 0.64, mid: [0, 20, 0] }),
     open: { ...mark, zoom: 0.74, mid: [0, 34, 0], b: mark.b.map(({ p, h, r }) => ({ p: [p[0] * 1.62, 5 + p[1] * 1.3, p[2] * 2.1], h, r })) },
-    go: shape([bar(16, 32, 32, 9, 14, -Math.PI / 4), bar(16, 14.6, 32, 9, 14, Math.PI / 4)], [box(-34, 20, 19, 27.6, 12)], { zoom: 0.86, mid: [-2, 23, 0] }),
+    go: shape([bar(8.7, 15, 32, 9, 14, Math.PI / 4), bar(-8.7, 15, 32, 9, 14, -Math.PI / 4)], [box(-4.3, 4.3, 11, 60, 12)], { zoom: 0.8, mid: [0, 29, 0] }),
   };
 
   /* ---------- blocks: springs for position, size and turn ---------- */
@@ -361,7 +361,7 @@ void main(){vec3 c=texture(uA,u).rgb+texture(uGlow,u).rgb*uBloom;
   let night = 0, nightGoal = 0;
   const theme = (now) => {
     nightGoal = (root.dataset.theme ? root.dataset.theme === 'dark' : dark.matches) ? 1 : 0;
-    if (now || calm.matches) night = nightGoal;
+    if (now || calm.matches || !shown) { night = nightGoal; count = 0; }
     wake();
   };
 
@@ -370,7 +370,7 @@ void main(){vec3 c=texture(uA,u).rgb+texture(uGlow,u).rgb*uBloom;
   const FINE = coarse ? 72 : 128;
   const halton = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = (i / b) | 0; } return r; };
   const view = {};
-  const side = matchMedia('(min-width: 48rem) and (min-aspect-ratio: 21/20)'); // same rule as the stylesheet
+  const side = matchMedia('(min-width: 40rem) and (min-aspect-ratio: 21/20)'); // same rule as the stylesheet
 
   const camera = (jx, jy) => {
     const [w, h] = size, wide = side.matches, a = w / h, low = side.matches && short;
@@ -470,8 +470,8 @@ void main(){vec3 c=texture(uA,u).rgb+texture(uGlow,u).rgb*uBloom;
   };
 
   /* ---------- loop: runs only while something changes ---------- */
-  let raf = 0, last = 0, debt = 0, manual = false, slow = 0, stuck = 0, sound = false;
-  function wake() { if (!raf && !manual && !document.hidden && P) { last = 0; stuck = 0; raf = requestAnimationFrame(tick); } }
+  let raf = 0, last = 0, debt = 0, manual = false, shown = true, slow = 0, stuck = 0, sound = false;
+  function wake() { if (!raf && !manual && !document.hidden && shown && P) { last = 0; stuck = 0; raf = requestAnimationFrame(tick); } }
   const advance = (dt) => {
     let change = moving;
     debt = Math.min(debt + dt, 0.05);
@@ -487,7 +487,7 @@ void main(){vec3 c=texture(uA,u).rgb+texture(uGlow,u).rgb*uBloom;
   const quit = () => { cancelAnimationFrame(raf); raf = 0; P = null; root.classList.add('no-scene'); delete root.dataset.shape; };
   const tick = (t) => {
     raf = 0;
-    if (document.hidden) return; // visibilitychange starts it again
+    if (document.hidden || !shown) return; // visibilitychange or the observer starts it again
     const gap = last ? (t - last) / 1000 : 1 / 60; last = t;
     slow = gap > 0.026 && gap < 0.3 ? slow + 1 : Math.max(0, slow - 1);
     if (slow > 14 && scale > 0.5) { scale *= 0.8; slow = 0; } // give up pixels before smoothness
@@ -549,6 +549,7 @@ void main(){vec3 c=texture(uA,u).rgb+texture(uGlow,u).rgb*uBloom;
 
     addEventListener('resize', () => { count = 0; wake(); });
     document.addEventListener('visibilitychange', wake);
+    new IntersectionObserver((e) => { shown = e[e.length - 1].isIntersecting; wake(); }).observe(canvas); // scrolled past: rest
     addEventListener('pageshow', (e) => { if (e.persisted) { pick('mark'); wake(); } });
     dark.addEventListener('change', () => theme());
     canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); quit(); });
